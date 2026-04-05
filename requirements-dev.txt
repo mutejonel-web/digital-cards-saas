@@ -1,0 +1,35 @@
+# Development Dependencies (Testing, Linting, etc.)
+# Install with: pip install -r requirements-dev.txt
+
+# Testing
+pytest==7.4.3
+pytest-asyncio==0.21.1
+pytest-cov==4.1.0
+httpx==0.25.0
+
+# Code Quality
+black==23.12.0
+flake8==6.1.0
+pylint==3.0.3
+isort==5.13.2
+
+# Security
+bandit==1.7.5
+safety==2.3.5
+
+# Debugging
+ipython==8.18.1
+ipdb==0.13.13
+
+# Documentation
+sphinx==7.2.6
+sphinx-rtd-theme==2.0.0
+
+# API Testing
+postman-to-openapi==0.0.5
+
+# Database Tools
+alembic==1.13.1
+
+# Monitoring (Development)
+python-dotenv==1.0.0

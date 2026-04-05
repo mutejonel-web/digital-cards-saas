@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: digital-cards-api
+    runtime: python
+    pythonVersion: 3.11
+    plan: free
+    region: us-east
+    buildCommand: pip install -r requirements.txt
+    startCommand: python run_server.py
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: API_BASE_URL
+        value: https://digital-cards-api.onrender.com
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        value: sqlite:///./cards.db
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: false
+      - key: PAYMENT_ENABLED
+        value: false
+
+  - type: background
+    name: digital-cards-bot
+    runtime: python
+    pythonVersion: 3.11
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python run_bot.py
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: API_BASE_URL
+        value: https://digital-cards-api.onrender.com
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: false
